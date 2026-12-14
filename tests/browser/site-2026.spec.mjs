@@ -24,7 +24,7 @@ test('classes home has approved offers, dates, prices and no unfinished copy', a
   // $20 is the students' own AI plan (Frank approved the requirements line 2026-11-01), not a class price.
   expect(new Set(text.match(/\$\d[\d,]*/g))).toEqual(new Set(['$25', '$150', '$20']));
   expect(text).not.toMatch(/\$250|founding|TBD|PASTE|register now|waitlist|\[/i);
-  for (const value of ['Sunday, December 13, 2026', '6–8 PM Eastern', 'Starts January 1, 2027', 'THREE MOUNTAINS CREATIVE WORKSHOP', '30 seats', '12 seats', 'full refund until 6 PM Eastern on Friday, December 11', 'full refund through Tuesday, December 29']) {
+  for (const value of ['Monday, February 15, 2027', '6–8 PM Eastern', 'Starts January 1, 2027', 'THREE MOUNTAINS CREATIVE WORKSHOP', '30 seats', '12 seats', 'full refund until 6 PM Eastern on Saturday, February 13', 'full refund through Tuesday, December 29']) {
     expect(text).toContain(value);
   }
   await expect(page.locator('#contact-form, #quote-result, #help-panel')).toHaveCount(0);
@@ -75,6 +75,7 @@ for (const course of ['basics', 'workshop']) {
     await expect(panel).toBeInViewport({ ratio: 1 });
     await expect(page.locator('#confirmation-' + (course === 'basics' ? 'workshop' : 'basics'))).toBeHidden();
     await expect(panel).toContainText(course === 'basics' ? "You're in." : 'Your seat is reserved.');
+    if (course === 'basics') await expect(panel).toContainText('Monday, February 15, 2027, 6–8 PM Eastern');
     await expect(page.getByRole('heading', { name: 'AI Basics', exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Build your own tools in 30 days', exact: true })).toBeVisible();
     for (const button of await page.locator('.class-checkout').all()) await expect(button).toBeVisible();
