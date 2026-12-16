@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Seed | Understudy Consulting</title>
-  <meta name="description" content="The Seed is a working name for a skeleton of the system Frank Epps runs his own work on, planned so other people can grow their own. In development. Join the list to hear once, when it opens." />
+  <meta name="description" content="Seed is a starting point for your own private AI workspace. Join Frank Epps's waitlist for free Seed Scout and a notice when Seed opens." />
   <link rel="canonical" href="https://understudy.consulting/founders.html" />
   <script src="discovery-attribution.js"></script>
   <meta name="theme-color" content="#0B1220" />
@@ -49,16 +49,16 @@
   <main>
     <section class="final-contact seed-list" id="list">
       <div class="wrap contact-layout">
-        <div class="contact-copy reveal"><h1>The Seed.</h1><p>Join the email list.</p><p><a class="btn" href="https://voyage.understudy.consulting/" target="_blank" rel="noopener">Explore the Orrery</a></p></div>
+        <div class="contact-copy reveal"><h1>The Seed.</h1><p>I'm turning the system behind my Orrery into a starting point for your own private AI workspace. Bring your projects, your goals and the assistant you prefer.</p><p><a class="btn" href="https://voyage.understudy.consulting/" target="_blank" rel="noopener">Explore the Orrery</a></p></div>
         <form class="contact-form" id="seed-form" autocomplete="on" method="post" action="https://three-mountaintops-engine.onrender.com/api/understudy/lead">
           <div class="contact-grid">
             <label>Email<input id="seed-email" name="email" type="email" required autocomplete="email" maxlength="200" /></label>
             <label>First name <span class="optional">(optional)</span><input id="seed-name" name="name" type="text" autocomplete="given-name" maxlength="40" /></label>
           </div>
           <div class="seed-trap" aria-hidden="true"><label>Leave this empty<input id="seed-website" name="website" type="text" tabindex="-1" autocomplete="off" /></label></div>
-          <button class="btn" id="seed-send" type="submit" disabled>Add me to the list</button>
+          <p class="contact-note" id="seed-terms">By joining, you’ll get a welcome email with <a href="https://scout.understudy.consulting/" target="_blank" rel="noopener noreferrer">free Seed Scout</a> and one more email when Seed opens. Reply “remove” to leave the list.</p>
+          <button class="btn" id="seed-send" type="submit" aria-describedby="seed-terms" disabled>Add me to the list</button>
           <p class="contact-note" id="seed-status" role="status" aria-live="polite"></p>
-          <p class="contact-note">Your email is used only to tell you when the Seed opens. To be taken off the list, email <a href="mailto:frank@marqueeweb.com">frank@marqueeweb.com</a>.</p>
           <noscript><p class="contact-note">This form needs JavaScript. To join without it, email <a href="mailto:frank@marqueeweb.com?subject=The%20Seed%20list">frank@marqueeweb.com</a> with the subject "The Seed list".</p></noscript>
         </form>
       </div>
@@ -70,9 +70,8 @@
 
   <script>
 (function () {
-  // The Seed list (founders.html). Posts a fixed note to the same lead route as the contact form,
-  // under its own lane. The engine sends no automatic email for this lane: this page is the
-  // only acknowledgement, so it must never promise a reply or a follow-up message.
+  // This note distinguishes the new terms from cached launch-only forms.
+  var confirmation = 'You are on the list. Try Seed Scout for free above while you wait for Seed to open.';
   var form = document.getElementById('seed-form');
   if (!form) return;
   var button = document.getElementById('seed-send');
@@ -98,7 +97,7 @@
     if (!email || email.indexOf('@') === -1) { status.textContent = 'Please enter a valid email address.'; return; }
     // Honeypot: a person never sees this field. If it is filled, show the normal
     // confirmation and send nothing.
-    if (trap && trap.value) { done('You are on the list. You\'ll hear from us once, when the Seed opens.'); return; }
+    if (trap && trap.value) { done(confirmation); return; }
     var summary = 'Seed waitlist';
     if (window.UnderstudyDiscovery) summary = window.UnderstudyDiscovery.enrichSummary(summary);
     busy = true;
@@ -110,11 +109,11 @@
     try {
       var response = await fetch(form.action, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: controller.signal,
-        body: JSON.stringify({ email: email, name: name, idea: 'SEED WAITLIST: notify me when the Seed opens.', summary: summary, lane: 'seed-waitlist', requestId: requestId })
+        body: JSON.stringify({ email: email, name: name, idea: 'SEED WAITLIST: send me the welcome with free Seed Scout and notify me when Seed opens.', summary: summary, lane: 'seed-waitlist', requestId: requestId })
       });
       var result = await response.json();
       if (!response.ok || !result.ok || result.error) throw new Error('Not confirmed');
-      done('You are on the list. You\'ll hear from us once, when the Seed opens.');
+      done(confirmation);
     } catch (error) {
       status.textContent = 'We could not confirm your sign-up. Please try again, or email frank@marqueeweb.com with the subject "The Seed list".';
       busy = false;

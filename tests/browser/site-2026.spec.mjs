@@ -201,6 +201,9 @@ test('Seed form retains its endpoint, hidden honeypot and acknowledgement flow',
   await expect(page.locator('#seed-send')).toBeDisabled();
   expect(bodies).toHaveLength(1);
   expect(bodies[0].lane).toBe('seed-waitlist');
+  expect(bodies[0].idea).toBe('SEED WAITLIST: send me the welcome with free Seed Scout and notify me when Seed opens.');
+  await expect(page.locator('#seed-terms')).toContainText('one more email when Seed opens');
+  await expect(page.locator('#seed-terms a')).toHaveAttribute('href','https://scout.understudy.consulting/');
   await expect(page.getByRole('link', { name: 'Explore the Orrery', exact: true })).toHaveAttribute('target', '_blank');
   await expect(page.getByRole('link', { name: 'Explore the Orrery', exact: true })).toHaveAttribute('rel', 'noopener');
   await expect(page.getByRole('link', { name: 'Explore the Orrery', exact: true })).toHaveAttribute('href', 'https://voyage.understudy.consulting/');
