@@ -7,7 +7,7 @@ import { parseDocument, DomUtils } from 'htmlparser2';
 
 const root = resolve(import.meta.dirname, '..');
 const origin = 'https://understudy.consulting';
-const pages = ['index.html', 'business-automation-atlanta.html', 'website-development-atlanta.html', 'work.html', 'systems.html', 'book.html', 'consult.html', 'work-with-me.html', 'pricing.html', 'start-a-build.html'];
+const pages = ['index.html', 'business-automation-atlanta.html', 'website-development-atlanta.html', 'work.html', 'systems.html', 'book.html', 'consult.html', 'work-with-me.html', 'pricing.html', 'start-a-build.html', 'mentoring.html'];
 const classPaymentLinks = {
   basics: 'https://buy.stripe.com/cNibJ11oU7h07Ty9tm4Rq0x',
   workshop: 'https://buy.stripe.com/fZu4gz0kQeJsc9O7le4Rq0y'
