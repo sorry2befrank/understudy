@@ -81,7 +81,7 @@ test('local links and referenced assets resolve on every html page, including fr
     for (const node of nodes) {
       const url = new URL(node.attribs.src || node.attribs.href, `${origin}/${file}`);
       if (url.origin !== origin) continue;
-      const path = decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname);
+      const path = decodeURIComponent(url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname);
       assert.ok((await stat(resolve(root, '.' + path))).isFile(), `${file}: missing ${path}`);
       if (url.hash && path.endsWith('.html')) {
         const target = path === `/${file}` ? doc : await documentFor(path.slice(1));
