@@ -5,7 +5,7 @@ const classPaymentLinks = {
   workshop: 'https://buy.stripe.com/fZu4gz0kQeJsc9O7le4Rq0y'
 };
 const navPages = ['/', '/work-with-me.html', '/founders.html', '/book.html', '/consult.html', '/pricing.html', '/work.html', '/systems.html', '/business-automation-atlanta.html', '/website-development-atlanta.html', '/start-a-build.html'];
-const primaryPages = { '/': 'Classes', '/work-with-me.html': 'Work with me', '/founders.html': 'The Seed' };
+const primaryPages = { '/': 'Classes', '/work-with-me.html': 'Work with me' };
 const serviceChildren = ['/book.html', '/consult.html', '/pricing.html', '/start-a-build.html'];
 const classLabels = { basics: 'Save my seat: $25', workshop: 'Reserve my seat: $150' };
 
@@ -97,6 +97,13 @@ test('legacy classes address preserves the query string and hash when forwarding
   await expect(page.locator('#confirmation-basics')).toBeVisible();
 });
 
+test('The Seed opens the Scout build log from mentoring in the same tab', async ({ page }) => {
+  await page.route('https://scout.understudy.consulting/**', route => route.fulfill({ contentType: 'text/html', body: '<main id="build-log">Build log</main>' }));
+  await page.goto('/mentoring.html');
+  await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'The Seed', exact: true }).click();
+  await expect(page).toHaveURL('https://scout.understudy.consulting/#build-log');
+});
+
 for (const path of navPages) {
   test(path + ' has accessible three-tab navigation, stays dark and fits 360px', async ({ page }) => {
     const errors = [];
@@ -108,8 +115,8 @@ for (const path of navPages) {
     await page.goto(path);
     const nav = page.getByRole('navigation', { name: 'Primary navigation' });
     await expect(nav.locator('a')).toHaveText(['Classes', 'Work with me', 'The Seed']);
-    const destinations = await nav.locator('a').evaluateAll(links => links.map(link => new URL(link.href).pathname));
-    expect(destinations).toEqual(['/index.html', '/work-with-me.html', '/founders.html']);
+    const destinations = await nav.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href')));
+    expect(destinations).toEqual(['index.html', 'work-with-me.html', 'https://scout.understudy.consulting/#build-log']);
     for (const link of await nav.locator('a').all()) await expect(link).toBeVisible();
     if (primaryPages[path]) {
       await expect(nav.locator('[aria-current]')).toHaveCount(1);
