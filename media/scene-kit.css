@@ -60,3 +60,11 @@
   .kit-copy .btn { width: 100%; }
   .kit-copy .kit-format { text-align: center; }
 }
+
+nav[aria-label="Understudy"] .wordmark {
+  width: min(180px, 48vw);
+  aspect-ratio: 184 / 40;
+  font-size: 0;
+  background: url("../img/understudy-wordmark-ink.svg") no-repeat left center / contain;
+}
+nav[aria-label="Understudy"] .wordmark svg { display: none; }

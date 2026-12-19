@@ -180,3 +180,14 @@ footer.site a { color: var(--orange); }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1 !important; transform: none !important; }
 }
+
+/* Keep the home link's accessible name and use one outlined wordmark. */
+header.site .brand > img[src$="understudy-roundel.svg"] {
+  display: block;
+  content: url("img/understudy-wordmark.svg");
+  width: min(180px, 65vw);
+  height: auto;
+  aspect-ratio: 184 / 40;
+  object-fit: contain;
+}
+header.site .brand > img[src$="understudy-roundel.svg"] + span { display: none; }

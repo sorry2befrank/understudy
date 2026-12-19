@@ -218,3 +218,15 @@ body > .help-fab {
     animation: none !important;
   }
 }
+
+/* Keep the home link's accessible name and use one outlined wordmark. */
+header .brand > img[src$="understudy-roundel.svg"] {
+  display: block;
+  content: url("img/understudy-wordmark.svg");
+  width: clamp(86px, 100vw - 230px, 180px);
+  height: auto;
+  aspect-ratio: 184 / 40;
+  object-fit: contain;
+}
+header .brand > img[src$="understudy-roundel.svg"] + span { display: none; }
+[data-theme="light"] header .brand > img[src$="understudy-roundel.svg"] { content: url("img/understudy-wordmark-ink.svg"); }
