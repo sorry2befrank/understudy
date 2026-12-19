@@ -21,8 +21,6 @@ button{cursor:pointer;display:inline-flex;align-items:center;justify-content:spa
 button:hover{background:#175346}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #dd682c;outline-offset:5px}
 .fine{font-size:14px;line-height:1.5;color:#45584e;max-width:37em}
 figure{margin:0}img{display:block;width:100%;object-fit:cover}
-.portrait{position:relative}.portrait img{aspect-ratio:4/5;object-position:50% 19%;border-radius:165px 165px 18px 18px}
-.portrait figcaption{position:absolute;bottom:19px;left:17px;background:#fff9ed;border-radius:7px;padding:11px 15px;font-size:14px;font-weight:650}
 .story{background:var(--pine);color:var(--paper);padding:68px 0 63px}.story :is(.k,em){color:var(--peach)}
 .story h2{max-width:880px}.story p{max-width:770px;font-size:19px;color:#e0e6d7}
 .stills{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:35px}
@@ -34,15 +32,27 @@ ul{padding:0;list-style:none;margin:24px 0 0}li{padding:15px 0;border-top:1px so
 .purchase{display:grid;grid-template-columns:.86fr 1fr;gap:8%;padding:58px 0 75px;border-top:1px solid var(--line)}
 details{border-bottom:1px solid var(--line);padding:17px 0}summary{font-weight:700;cursor:pointer}details p{margin-top:12px}
 footer{background:#f1e5cc;font-size:14px;padding:29px 0}footer .wrap{flex-wrap:wrap}
-@media(max-width:805px){.wrap{width:min(89%,585px)}.top,.inside,.purchase{display:flex;flex-direction:column;align-items:stretch;gap:28px;padding:33px 0 44px}.wordmark{font-size:18px}nav{height:71px}.wordmark svg{width:29px}nav a{font-size:13px}h1{font-size:clamp(47px,10.6vw,63px);margin:13px 0 17px}.buy{margin:20px 0 9px}button{width:100%;gap:4px;font-size:17px;padding:16px 18px}.portrait img{aspect-ratio:1.11;object-position:50% 19%;border-radius:19px}.portrait figcaption{bottom:9px;left:9px;font-size:12px;padding:7px 10px}.story{padding:40px 0}.story p{font-size:17px}.stills{gap:10px;margin-top:23px}.stills img{aspect-ratio:.65}.stills b{display:block;font:italic 16px Georgia;margin:0 0 6px}.stills figcaption{font-size:16px;line-height:1.2}.inside figure{order:2}h2{font-size:39px}.purchase{gap:10px}}
-</style></head><body>
+@media(max-width:805px){.wrap{width:min(89%,585px)}.top,.inside,.purchase{display:flex;flex-direction:column;align-items:stretch;gap:28px;padding:33px 0 44px}.wordmark{font-size:18px}nav{height:71px}.wordmark svg{width:29px}nav a{font-size:13px}h1{font-size:clamp(47px,10.6vw,63px);margin:13px 0 17px}.buy{margin:20px 0 9px}button{width:100%;gap:4px;font-size:17px;padding:16px 18px}.story{padding:40px 0}.story p{font-size:17px}.stills{gap:10px;margin-top:23px}.stills img{aspect-ratio:.65}.stills b{display:block;font:italic 16px Georgia;margin:0 0 6px}.stills figcaption{font-size:16px;line-height:1.2}.inside figure{order:2}h2{font-size:39px}.purchase{gap:10px}}
+</style>
+<link rel="stylesheet" href="/media/scene-kit.css">
+  <script src="/media/scene-kit.js" defer></script>
+</head><body>
 <nav class="wrap" aria-label="Understudy"><a href="/" class="wordmark"><svg viewBox="0 0 39 38" aria-hidden="true"><path fill="currentColor" d="M2 4h8v15a9 9 0 0018 0V4h8v15a17 17 0 01-34 0z"/><circle cx="19" cy="10" r="6" fill="#ed8251"/></svg>UNDERSTUDY</a><a href="#inside">Look inside ↓</a></nav>
 <main><section class="wrap top"><div><small>The Understudy Scene Kit</small>
 <h1>Make an ad <em>your way.</em></h1>
 <p class="lede">People ask how I turn an idea into one of my illustrated ads. I put my process into a guide and a reusable scene planner you can keep on your laptop.</p>
 <form class="buy" action="https://three-mountaintops-engine.onrender.com/api/understudy/scene-kit/checkout" method="post"><button type="submit">Get the Scene Kit · $25 <span aria-hidden="true">→</span></button></form>
 <p class="fine">One payment in USD. Get the ZIP after checkout and a download link by email. The planner works offline. Optional AI tools may cost extra.</p></div>
-<figure class="portrait"><img src="frank.webp" alt="An illustrated Frank Epps in his green ATL sweatshirt and Three Mountaintops cap on a park bench in Atlanta" fetchpriority="high"><figcaption>Frank Epps &nbsp; / &nbsp; Understudy Consulting</figcaption></figure>
+<div class="scene-film" id="watch">
+  <video controls playsinline preload="none" poster="/scenes/frank.webp" width="720" height="1280" aria-label="Understudy Scene Kit commercial with animated Frank Epps">
+    <source src="/media/scene-kit.mp4" type="video/mp4">
+    <track kind="captions" label="English" srclang="en" src="/media/scene-kit.vtt" default>
+    <a href="/media/scene-kit.mp4">Watch the Scene Kit ad (MP4)</a>
+  </video>
+  <button type="button" class="film-cover" hidden aria-label="Play the Scene Kit ad, 35 seconds">
+    <span><svg width="15" height="16" viewBox="0 0 15 16" aria-hidden="true"><path fill="currentColor" d="M2 1l12 7-12 7z"/></svg>Watch the ad <time datetime="PT35S">0:35</time></span>
+  </button>
+</div>
 </section>
 <section class="story"><div class="wrap"><div class="k">Inside one of my ads &nbsp; / &nbsp; Miss Denise</div><h2>Who remembers <em>“extra crispy”</em> when Denise takes the night off?</h2>
 <p>That question gave me three shots. Nia orders her usual. A kitchen ticket tells the cook just how she likes it. And across town, Denise gets to watch her grandson play.</p>
