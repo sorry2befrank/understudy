@@ -165,12 +165,15 @@ for (const path of navPages) {
   });
 }
 
-test('service hub introduces Frank first, keeps three orange buttons that open the right calendar, and has no prices section', async ({ page }) => {
+test('service hub introduces Frank and links each offer to the right calendar', async ({ page }) => {
   await page.goto('/work-with-me.html');
-  await expect(page.locator('h1')).toHaveText("I'm Frank Epps. I do AI consultation.");
+  await expect(page.locator('h1')).toHaveText("What do you want to build?");
   const sections = await page.locator('main > section').evaluateAll(nodes => nodes.map(node => node.className));
   expect(sections[0]).toContain('work-intro');
-  expect(sections[sections.length - 1]).toContain('work-proof');
+  await expect(page.locator('.work-intro .service-label')).toHaveText('Work with Frank Epps');
+  await expect(page.locator('#local-service a')).toHaveAttribute('href', 'booking-check.html');
+  await expect(page.locator('.teaching a[href="mentoring.html"]')).toBeVisible();
+  await expect(page.locator('.work-proof, .proof-grid, .local-case')).toHaveCount(0);
   expect(await page.locator('.work-intro').innerText()).not.toMatch(/\$\d/);
   await expect(page.locator('.offer-card')).toHaveCount(3);
   await expect(page.locator('.offer-card .price')).toHaveCount(0);
@@ -235,6 +238,27 @@ for (const old of ['/landing-v2.html', '/build.html']) {
   test(old + ' forwards to Work with me with its query', async ({ page }) => {
     await page.goto(old + '?utm_source=flyer');
     await expect(page).toHaveURL(/\/work-with-me\.html\?utm_source=flyer$/);
-    await expect(page.locator('h1')).toHaveText("I'm Frank Epps. I do AI consultation.");
+    await expect(page.locator('h1')).toHaveText("What do you want to build?");
+  });
+}
+
+for (const width of [320, 768, 1024, 1440]) {
+  test('consulting portrait and service choices fit at ' + width + 'px', async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/work-with-me.html');
+    const portrait = page.locator('.consulting-portrait img');
+    await expect(portrait).toHaveAttribute('src', 'img/frank-consulting.webp');
+    await page.locator('main img').evaluateAll(images => Promise.all(images.map(img => {
+      img.loading = 'eager';
+      return img.decode();
+    })));
+    await expect(portrait).toBeVisible();
+    await page.locator('.intro-links a[href="#offers"]').click();
+    await expect(page.locator('#offers h2')).toBeInViewport();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    const clipped = await page.locator('h1,h2,h3,.btn').evaluateAll(items =>
+      items.filter(el => el.scrollWidth > el.clientWidth + 2).map(el => el.textContent));
+    expect(clipped).toEqual([]);
+    await expect(page.locator('.offer-card .time')).toHaveText(['30 minutes · $150','60 minutes · $500','Website, app or AI tool']);
   });
 }

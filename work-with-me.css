@@ -1,0 +1,106 @@
+/* Shared navy, wordmark and navigation come from site-2026.css. */
+.work-with-me-page {
+  --orange: #f07842;
+  --text: #fffdf8;
+  --muted: #c0cada;
+  --serif: Georgia, 'Times New Roman', serif;
+  --body: 'Segoe UI', system-ui, sans-serif;
+  --rule: 1px solid #ffffff29;
+}
+main p, main figure, main :is(h1,h2,h3) { margin: 0; }
+main p { color: var(--muted); }
+main :is(h1,h2,h3) {
+  font: 400 clamp(34px, 3.65vw, 48px)/1.08 var(--serif);
+  text-transform: none; letter-spacing: -.037em; text-wrap: balance;
+}
+main .btn { border-radius: 8px; gap: 14px; font-size: 16px; padding-inline: 16px; }
+main .btn:hover { background: #ff9769; }
+main :is(section,article) { scroll-margin-top: 20px; }
+main .service-label {
+  color: var(--orange); font: 700 12px/1.4 var(--body);
+  text-transform: uppercase; letter-spacing: .145em;
+}
+.work-intro { border-block: var(--rule); padding: 0; overflow: hidden; }
+.intro-layout { display: grid; grid-template-columns: 51fr 49fr; }
+.intro-copy { padding-block: clamp(44px, 5.4vw, 78px); position: relative; align-self: center; z-index: 1; }
+main .work-intro p.service-label { display: flex; align-items: center; gap: 14px; font-size: 12px; }
+.work-intro .service-label::before { content: ''; display: block; width: 36px; height: 2px; background: currentColor; }
+.work-intro h1 { font-size: clamp(52px, 6.6vw, 86px); line-height: 1; letter-spacing: -.048em; margin: 22px 0; }
+.work-intro em { display: block; color: var(--orange); font-weight: 400; }
+main .work-intro p.lead { font-size: clamp(17px,1.45vw,19px); max-width: 466px; color: #d7dfed; }
+.intro-links, .teaching-links { display: flex; gap: 10px 26px; align-items: center; flex-wrap: wrap; }
+.intro-links { margin-block: 28px 20px; }
+.intro-links a:not(.btn), .teaching-links a:not(.text-link) {
+  color: var(--text); text-underline-offset: 5px; text-decoration-color: #8999b2;
+  font-weight: 600; font-size: 16px; display: inline-flex; align-items: center; min-height: 44px;
+}
+.intro-links .btn span, .text-link span { font-size: 1.25em; line-height: 1; }
+.intro-links a:not(.btn):hover, .teaching-links a:not(.text-link):hover { color: var(--orange); }
+main .work-intro p.where { font-size: 15px; display: flex; align-items: center; gap: 8px; }
+.where svg { flex: none; color: var(--orange); }
+.consulting-portrait { position: relative; margin: 0 min(-20px, (1160px - 100vw) / 2 - 20px) 0 -64px; }
+.consulting-portrait img, .consulting-portrait::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+.consulting-portrait img { display: block; object-fit: cover; object-position: 55% 7%; }
+.consulting-portrait::after {
+  content: ''; background: linear-gradient(90deg,var(--ground) 0%,transparent 29%);
+}
+.services { padding-block: clamp(42px, 5vw, 66px) 0; }
+.services h2 { margin-bottom: 28px; }
+.offer-card { border-radius: 14px; padding: clamp(20px,2.1vw,28px); gap: 14px; }
+.offer-type { display: flex; gap: 12px; align-items: center; color: var(--orange); }
+.offer-card h3 { margin-top: 6px; font-size: clamp(30px,2.8vw,37px); }
+main .offer-card p.time { font-size: 16px; font-weight: 600; color: var(--text); margin-top: -6px; }
+.offer-card .terms { font-size: 15px; margin-bottom: 8px; }
+.offer-card .btn { width: 100%; padding-inline: 10px; }
+.hub-booking { padding: 0 0 48px; }
+.hub-booking h2:focus { outline: 2px solid var(--orange); outline-offset: 4px; }
+.example, .teaching, .about-frank {
+  padding-block: clamp(36px, 4.5vw, 60px);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 24px clamp(36px,6vw,90px); border-top: var(--rule); align-items: center;
+}
+.example h2, .teaching h2 { margin-top: 14px; font-size: clamp(32px, 3.3vw, 43px); }
+.text-link { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: 16px; font-weight: 650; text-decoration: none; }
+.text-link:hover { text-decoration: underline; text-underline-offset: 5px; }
+.example .text-link, .teaching-links { margin-top: 12px; }
+.teaching img { width: 100%; height: auto; aspect-ratio: 1.85; display: block; object-fit: cover; border-radius: 12px; }
+.teaching h2 { margin-bottom: 16px; }
+.about-frank h2 { font-size: clamp(30px,3vw,40px); }
+@media (min-width: 1680px) {
+  .consulting-portrait { margin-right: -260px; }
+  .consulting-portrait::after { background: linear-gradient(90deg,var(--ground),transparent 28%,transparent 78%,var(--ground)); }
+}
+@media (max-width: 1000px) and (min-width: 761px) {
+  .intro-copy { padding-right: 10px; }
+  .consulting-portrait { margin-left: -38px; }
+  .intro-links { gap: 8px 18px; }
+  .work-intro .where { align-items: start; padding-right: 18px; }
+  .where svg { margin-top: 2px; }
+}
+@media (max-width: 899px) and (min-width: 651px) {
+  .offer-card { display: grid; grid-template-columns: 1fr 1.1fr; gap: 10px 24px; align-items: start; }
+  .offer-card .offer-type, .offer-card h3, .offer-card .time, .offer-card .card-action { grid-column: 1; }
+  .offer-card p:not([class]) { grid-column: 2; grid-row: 1 / 4; }
+  .offer-card .terms { grid-column: 2; grid-row: 4; }
+  .offer-card .card-action { border: 0; padding-top: 8px; }
+}
+@media (max-width: 760px) {
+  .intro-layout, .example, .teaching, .about-frank { grid-template-columns: minmax(0,1fr); }
+  .consulting-portrait { grid-row: 1; height: clamp(220px,72vw,360px); margin: 0 -20px; }
+  .consulting-portrait::after { background: linear-gradient(0deg,#0b142650,transparent 32%); }
+  .intro-copy { padding-block: 28px 32px; }
+  .work-intro h1 { font-size: clamp(41px,11.8vw,64px); margin: 15px 0; }
+  main .work-intro p.where { font-size: 14px; }
+  .intro-links { margin-block: 20px 16px; }
+  .work-intro .lead { max-width: none; }
+  .example, .teaching, .about-frank { gap: 18px; }
+  .offer-grid { margin-bottom: 40px; }
+  .services h2 { margin-bottom: 22px; }
+  .teaching img { aspect-ratio: 2.4; }
+  .teaching-links { row-gap: 0; }
+}
+@media (max-width: 390px) {
+  .intro-links { gap: 6px 16px; }
+  .intro-links .btn { gap: 7px; padding-inline: 12px; font-size: 14px; }
+  .intro-links a:not(.btn) { font-size: 14px; }
+}

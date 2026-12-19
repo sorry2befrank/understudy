@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 for (const width of [320, 768, 1366]) {
-  test('projects and archive fit at ' + width + 'px', async ({page}) => {
+  test('selected projects and filters fit at ' + width + 'px', async ({page}) => {
     await page.setViewportSize({ width, height: 850 });
     await page.goto('/work.html');
     const projects = page.locator('.projects article:visible');
@@ -12,15 +12,12 @@ for (const width of [320, 768, 1366]) {
       await expect(button).toHaveAttribute('aria-pressed', 'true');
       await expect(projects).toHaveCount(count);
       await expect(page.locator('.filters [aria-pressed="true"]')).toHaveCount(1);
-      await expect(page.locator('.seed-note[data-category="local"]')).toBeVisible({ visible: ['Local AI','All'].includes(name) });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     }
-    await page.goto('/work.html#screens');
-    await expect(page.locator('#screens')).toHaveJSProperty('open', true);
-    await expect(page.locator('.project-shot')).toHaveCount(13);
-    await page.goto('/work.html#catalog-worlds');
-    await expect(page.locator('#inventory')).toHaveJSProperty('open', true);
-    await expect(page.locator('.build-row')).toHaveCount(26);
-    await page.locator('#capabilities summary').click();
+    await page.getByRole('button', {name: 'Teaching', exact: true}).click();
+    await page.goto('/work.html#booking-check');
+    await expect(page.locator('#booking-check')).toBeVisible();
+    await expect(projects).toHaveCount(6);
     await page.evaluate(() => Promise.all([...document.images].map(img => {
       img.loading = 'eager';
       return img.decode();
@@ -28,6 +25,14 @@ for (const width of [320, 768, 1366]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   });
 }
+
+test('selected work leads directly to contact without extra sections', async ({page}) => {
+  await page.goto('/work.html');
+  await expect(page.locator('#archive, #inventory, #screens, #capabilities, #client-name, #seed-name, .seed-note')).toHaveCount(0);
+  await expect(page.locator('main')).not.toContainText(/Behind the work|Client work|In development/i);
+  await expect(page.locator('#projects + .contact a')).toHaveAttribute('href', 'work-with-me.html');
+  await expect(page.locator('.site-tabs').getByRole('link', {name: 'The Seed'})).toHaveAttribute('href', 'https://scout.understudy.consulting/#build-log');
+});
 
 test('film waits for a click, offers captions and pauses on Escape', async ({page}) => {
   const streams = [];
@@ -75,12 +80,12 @@ test('the sample booking check proposes a time, requires approval and resets', a
 
 test.describe('basic portfolio', () => {
   test.use({ javaScriptEnabled: false });
-  test('project links and the archive work without scripting', async ({page}) => {
+  test('project links and contact work without scripting', async ({page}) => {
     await page.goto('/work.html');
     await expect(page.locator('.filters')).toBeHidden();
     await expect(page.locator('.projects article:visible')).toHaveCount(6);
     await expect(page.locator('.portrait')).toHaveAttribute('href', 'index.html#watch');
-    await page.locator('#inventory summary').click();
-    await expect(page.locator('#inventory')).toHaveJSProperty('open',true);
+    await expect(page.locator('#booking-check .arrow')).toHaveAttribute('href', 'booking-check.html');
+    await expect(page.locator('.contact .btn')).toHaveAttribute('href', 'work-with-me.html');
   });
 });
