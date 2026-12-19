@@ -42,7 +42,8 @@ header.site .wrap { display: flex; flex-wrap: wrap; align-items: center; justify
 .brand-name, [data-theme="light"] .brand-name { color: var(--text); background: none; -webkit-text-fill-color: var(--text); font: 700 14px/1.3 var(--body); letter-spacing: .16em !important; }
 .site-tabs { display: flex; flex-wrap: wrap; gap: 0 22px; }
 .site-tabs a { display: flex; align-items: center; min-height: 44px; border-bottom: 2px solid transparent; color: var(--muted); text-decoration: none; font: 500 15px/1.4 var(--body); }
-.site-tabs a[aria-current] { color: var(--text); border-color: var(--line-lit); font-weight: 600; }
+.site-tabs a:hover, .site-tabs a:focus-visible { color: var(--text); }
+.site-tabs a[aria-current] { color: var(--text); border-color: #F07842; font-weight: 600; }
 footer.site { background: var(--ground); color: var(--muted); border-top: 1px solid var(--line); }
 footer.site .wrap { height: auto; min-height: 0; padding-block: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; font-size: 14px; }
 footer.site span { color: var(--muted); }
@@ -164,7 +165,8 @@ footer.site a { color: var(--orange); }
 }
 @media (max-width: 680px) {
   header.site .wrap { gap: 8px; }
-  .site-tabs { flex-basis: 100%; }
+  .site-tabs { flex-basis: 100%; justify-content: space-between; column-gap: 8px; }
+  .site-tabs a { font-size: clamp(.8125rem, 3.7vw, .9375rem); }
   .class-card, .offer-card, .seed-list .contact-form { padding: 24px 20px; }
   .class-card .btn, .offer-card .btn, .seed-list .btn { width: 100%; }
   .class-card h2 { font-size: 40px; }
@@ -175,6 +177,9 @@ footer.site a { color: var(--orange); }
   footer.site .wrap { align-items: flex-start; justify-content: flex-start; }
   .process-grid.two-up { grid-template-columns: minmax(0, 1fr); }
   .btn { overflow-wrap: anywhere; }
+}
+@media (max-width: 359px) {
+  header.site .wrap { padding-inline: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

@@ -28,7 +28,7 @@ for (const width of [360, 768, 1440]) {
       await page.locator('details summary').first().click();
       await expect(page.locator('details').first()).toHaveAttribute('open', '');
       await expect(page.locator('#theme-toggle, .nav-menu-toggle')).toHaveCount(0);
-      await expect(page.locator('nav a')).toHaveText(['Classes', 'Work with me', 'The Seed']);
+      await expect(page.locator('nav a')).toHaveText(['Classes', 'See my work', 'Work with me', 'The Seed']);
       for (const link of await page.locator('nav a').all()) await expect(link).toBeVisible();
       await expect(page.getByRole('link', { name: 'Send a short inquiry', exact: true })).toHaveAttribute('href', 'mailto:frank@marqueeweb.com');
       await page.evaluate(() => window.scrollTo(0, 0));

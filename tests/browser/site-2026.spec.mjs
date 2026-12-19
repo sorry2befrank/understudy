@@ -5,7 +5,7 @@ const classPaymentLinks = {
   workshop: 'https://buy.stripe.com/fZu4gz0kQeJsc9O7le4Rq0y'
 };
 const navPages = ['/', '/work-with-me.html', '/founders.html', '/book.html', '/consult.html', '/pricing.html', '/work.html', '/systems.html', '/business-automation-atlanta.html', '/website-development-atlanta.html', '/start-a-build.html'];
-const primaryPages = { '/': 'Classes', '/work-with-me.html': 'Work with me' };
+const primaryPages = { '/': 'Classes', '/work.html': 'See my work', '/work-with-me.html': 'Work with me' };
 const serviceChildren = ['/book.html', '/consult.html', '/pricing.html', '/start-a-build.html'];
 const classLabels = { basics: 'Save my seat: $25', workshop: 'Reserve my seat: $150' };
 
@@ -104,8 +104,23 @@ test('The Seed opens the Scout build log from mentoring in the same tab', async 
   await expect(page).toHaveURL('https://scout.understudy.consulting/#build-log');
 });
 
+test('See my work links lead to the local portfolio and fit a phone header', async ({ page }) => {
+  await page.goto('/');
+  const nav = page.getByRole('navigation', { name: 'Primary navigation' });
+  for (const width of [320, 360, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    const tops = await nav.locator('a').evaluateAll(links => links.map(a => a.getBoundingClientRect().top));
+    expect(new Set(tops).size, 'Navigation rows at ' + width).toBe(1);
+  }
+  const cta = page.getByRole('main').getByRole('link', { name: 'See my work', exact: true });
+  await expect(cta).toHaveAttribute('href', 'work.html');
+  await cta.click();
+  await expect(page).toHaveURL(/\/work\.html$/);
+  await expect(nav.locator('[aria-current]')).toHaveText('See my work');
+});
+
 for (const path of navPages) {
-  test(path + ' has accessible three-tab navigation, stays dark and fits 360px', async ({ page }) => {
+  test(path + ' has accessible four-tab navigation, stays dark and fits 360px', async ({ page }) => {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
@@ -114,9 +129,9 @@ for (const path of navPages) {
     await page.addInitScript(() => localStorage.setItem('understudy-theme', 'light'));
     await page.goto(path);
     const nav = page.getByRole('navigation', { name: 'Primary navigation' });
-    await expect(nav.locator('a')).toHaveText(['Classes', 'Work with me', 'The Seed']);
+    await expect(nav.locator('a')).toHaveText(['Classes', 'See my work', 'Work with me', 'The Seed']);
     const destinations = await nav.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href')));
-    expect(destinations).toEqual(['index.html', 'work-with-me.html', 'https://scout.understudy.consulting/#build-log']);
+    expect(destinations).toEqual(['index.html', 'work.html', 'work-with-me.html', 'https://scout.understudy.consulting/#build-log']);
     for (const link of await nav.locator('a').all()) await expect(link).toBeVisible();
     if (primaryPages[path]) {
       await expect(nav.locator('[aria-current]')).toHaveCount(1);
